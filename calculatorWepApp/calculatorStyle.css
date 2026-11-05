@@ -1,0 +1,111 @@
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    height: 100vh;
+    margin: 0;
+    animation: turnDark 2s ease-in-out 0s 1 forwards normal;
+}
+
+@keyframes turnDark{
+    from{
+        background-color: white;
+    }
+    to{
+     background-color: rgb(22, 22, 22);
+    }
+}
+
+#calculator{
+    font-family: Arial, sans-serif;
+    background-color: hsl(0, 0%, 30%);
+    max-width: 400px;
+    border-radius: 20px;
+    overflow: hidden;
+    border-style: double;
+    border: 5px solid  rgb(66, 64, 64);
+    animation: slide 3s ease-out 0s 1 forwards normal;
+    transform: translateX(-1000px);
+    opacity: 0;
+}
+
+@keyframes slide {
+    
+    from{ 
+        transform: translateX(-1000px);
+        opacity: 0.2;
+         box-shadow:0 0 100px rgb(51, 49, 49), 0 0 60px rgb(0, 0, 0) inset;
+    }
+    to {
+        transform: translateX(2%);
+        opacity: 1;
+         box-shadow:0 0 150px rgb(51, 49, 49), 0 0 60px rgb(0, 0, 0) inset;
+    }  
+}
+
+
+#displayBlock{
+    width: 90%;
+    background-color: hsl(0, 0%, 23%);
+    border: solid rgb(41, 39, 39) 5px;
+    height: 80px;
+    color: white;
+    text-align: left;
+    font-size: 4rem;
+    padding: 15px;
+    border-bottom: rgb(70, 74, 92) solid;
+    box-shadow:0 0 100px rgb(0, 0, 0), 0 0 60px rgb(0, 0, 0) inset;
+    
+     
+}
+
+#keys{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 25px;
+    gap: 10px;
+}
+
+button{
+    background-color:hsl(0, 0%, 20%);
+    border: none;
+    border-radius: 60px;
+    height:80px;
+    width: 80px;
+    font-size: 3rem;
+    font-weight: bold;
+    color: aliceblue;
+    cursor: pointer;
+    box-shadow:0 0 10px rgb(0, 0, 0), 0 0 20px rgb(0, 0, 0) inset;
+}
+
+button:hover{
+    background-color:hsl(0, 0%, 17%);
+}
+button:active{
+    background-color:hsl(0, 0%, 13%);
+}
+
+.operator{
+    background-color: rgb(238, 116, 1);
+}
+
+.operator:hover{
+    background-color: rgba(255, 166, 0, 0.959);  
+}
+
+.operator:active{
+    background-color: rgb(255, 203, 33);  
+}
+
+.clear{
+    background-color: brown;
+}
+
+.clear:hover{
+    background-color: rgb(199, 55, 55);
+}
+
+.clear:active{
+    background-color: rgb(247, 60, 60);
+}

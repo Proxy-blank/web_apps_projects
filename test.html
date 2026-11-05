@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Testing</title>
+        <style>
+            :root {
+                --background-color: #2f2e2e;
+                --text-color: beige;
+            }
+
+            body {
+                background-color: var(--background-color);
+            }
+
+            .text {
+                color: var(--text-color);
+            }
+        </style>
+    </head>
+    <body>
+        <p id="text" class="text">Hello World</p>
+
+        <script>
+            const text = document.getElementById("text");
+            const words = [
+                "Hello",
+                "World",
+                "This",
+                "Is",
+                "A",
+                "Loop",
+                "In",
+                "JavaScript"
+            ];
+            // 1. Create a reusable delay promise
+            const delay = ms => new Promise(res => setTimeout(res, ms));
+
+            async function main() {
+                for (word of words) {
+                    text.innerText = word;
+                    console.log(word);
+                    await delay(500);
+                }
+            }
+
+            main();
+        </script>
+    </body>
+</html>
