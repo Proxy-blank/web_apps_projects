@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servo Control</title>
+    <link rel="stylesheet" type="text/css" href="./servoControlStyle.css" >
+</head>
+
+<body>
+    <h1> Servo Control </h1>
+    
+    <div class="button_group">
+       <button 
+           class="right" 
+           onclick="sendCommand('/right')">
+           C/Clockwise 
+       </button>
+        
+        <button 
+            class='stop' 
+            onclick="sendCommand('/stop')">
+            Stop 
+        </button>
+        
+       <button 
+           class="left"
+           onclick="sendCommand('/left')">
+           Clockwise
+       </button>
+        
+    </div>
+    
+    <div class="speedControl">
+        <input
+            type="range"
+            id="speedSlider"
+            oninput="sendSpeed()"
+            min="0"
+            max="180"
+            value="90">
+    </div>
+    
+    <script>
+
+        function sendCommand(value) {
+            fetch(value)
+        }
+        
+        function sendSpeed() {
+            const val = document.getElementById('speedSlider').value;
+            
+            console.log(val);
+        }
+    </script>
+</body>
+</html>

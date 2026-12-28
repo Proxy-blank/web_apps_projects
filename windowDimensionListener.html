@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #screenWidth {
+            color: green;
+            transition: all 1s ease;
+        }
+        
+        @media (max-width: 600px) {
+            #screenWidth {
+                color: red;
+            }
+            
+        }
+    </style>
+</head>
+<body>
+
+    <span id="screenHeight">0</span>
+    <span id="screenWidth">0</span>
+
+    <script>
+        const height = document.getElementById("screenHeight");
+        const width = document.getElementById("screenWidth");
+        
+        function seeDimensions() {
+            const currentWidth = width.innerText = document.documentElement.clientWidth;
+            const currentHeight = height.innerText = document.documentElement.clientHeight;
+            return {
+                "width": currentWidth,
+                "height": currentHeight
+            };
+            
+            requestAnimationFrame(seeDimensions);  
+        }
+
+        currentHeight = seeDimensions().height;
+        currentWidth = seeDimensions().width;
+
+        height.style.color =  `rgb(0, ${Math.currentHeight / 255}`
+
+       
+    </script>
+</body>
+ /html>
